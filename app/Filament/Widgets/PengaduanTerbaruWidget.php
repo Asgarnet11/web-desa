@@ -61,6 +61,8 @@ class PengaduanTerbaruWidget extends BaseWidget
                     ->icon('heroicon-o-arrow-top-right-on-square')
                     ->url(fn (Pengaduan $record): string => route('filament.admin.resources.pengaduans.edit', ['record' => $record])),
             ])
+            ->emptyStateHeading('Belum ada pengaduan warga')
+            ->emptyStateDescription('Aspirasi atau aduan baru yang masuk melalui portal publik akan tampil di sini.')
             ->paginated(false);
     }
 }

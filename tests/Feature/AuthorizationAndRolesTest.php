@@ -105,6 +105,8 @@ class AuthorizationAndRolesTest extends TestCase
         $response->assertSee('Ruang Kendali Eksekutif');
         $response->assertSee('Pusat Komando &amp; Disposisi Eksekutif', false);
         $response->assertSee('konda-folder-card');
+        $response->assertSee('fi-width-full');
+        $response->assertSee('fi-wi-widget');
     }
 
     public function test_operator_role_can_access_dashboard(): void
