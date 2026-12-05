@@ -1,42 +1,52 @@
-@props(['data'])
+<section id="documentation-highlight-banner" class="relative bg-[#0B1120] text-white overflow-hidden">
+    {{-- Full-Bleed Atmospheric Documentation Photograph --}}
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1800&q=80"
+             alt="Dokumentasi Partisipasi & Aspirasi Warga Kelurahan Konda"
+             loading="lazy"
+             class="w-full h-full object-cover opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#111827] via-[#0F172A]/75 to-[#0B1120]/95"></div>
+    </div>
 
-<section class="py-8 bg-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <!-- Full-Width Dark Forest Green Banner (Reference Fidelity) -->
-        <div class="bg-[#143527] rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl border border-[#2D6A4F] flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
-            <!-- Left: Gold Crest Icon + Headline -->
-            <div class="flex items-center gap-5 sm:gap-6 w-full lg:w-auto">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-[#FFB703] flex-shrink-0 shadow-inner">
-                    <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="M12 8v8"/>
-                        <path d="M8 12l4-4 4 4"/>
-                    </svg>
-                </div>
-                <div>
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-[#FFB703] block mb-0.5">
-                        LAYANAN RESPON CEPAT
-                    </span>
-                    <h3 class="font-serif font-black text-xl sm:text-2xl lg:text-3xl text-white leading-tight">
-                        Pusat Aspirasi & Pengaduan Warga 2026
-                    </h3>
-                </div>
-            </div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 flex flex-col items-center text-center space-y-8">
+        {{-- Minimal Uppercase Horizontal Sub-Nav Strip (Fidelity to Reference) --}}
+        <nav aria-label="Navigasi Dokumentasi & Layanan"
+             class="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-10 gap-y-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-slate-200/90">
+            <a href="#profil" class="hover:text-white transition-colors py-1">Profil</a>
+            <a href="#galeri" class="hover:text-white transition-colors py-1">Galeri</a>
+            <a href="{{ route('layanan.index') }}" class="hover:text-white transition-colors py-1">Layanan</a>
+            <a href="{{ route('pengaduan.index') }}"
+               class="text-white py-1 border-b-2 border-[#B91C1C]">
+                Aspirasi
+            </a>
+            <a href="{{ route('dokumen.index') }}" class="hover:text-white transition-colors py-1">Arsip KIP</a>
+            <a href="{{ route('peta.index') }}" class="hover:text-white transition-colors py-1">Peta GIS</a>
+        </nav>
 
-            <!-- Middle Text (Separated by Divider on Desktop) -->
-            <div class="lg:border-l lg:border-white/20 lg:pl-8 text-xs sm:text-sm text-white/80 leading-relaxed max-w-md w-full lg:w-auto">
-                Laporkan kendala fasilitas umum, drainase, kebersihan lingkungan, atau permohonan layanan publik. Tim kelurahan siap menindaklanjuti dengan nomor tracking resmi.
-            </div>
+        {{-- Signature High-Contrast Crimson Documentation Banner --}}
+        <div class="inline-block bg-[#B91C1C] px-6 sm:px-12 py-3.5 sm:py-4 rounded-sm shadow-2xl">
+            <h2 class="font-display font-extrabold text-lg sm:text-2xl lg:text-[28px] uppercase tracking-[0.14em] text-white leading-tight">
+                Pusat Aspirasi &amp; Dokumentasi Kelurahan Konda
+            </h2>
+        </div>
 
-            <!-- Right: Prominent Gold Action Button -->
-            <div class="w-full sm:w-auto flex-shrink-0">
-                <a href="{{ route('pengaduan.index') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#FFB703] hover:bg-[#e6a503] text-[#1B4332] font-black text-xs uppercase tracking-wider rounded-lg shadow-lg hover:scale-105 active:scale-95 transition-all">
-                    <span>SAMPAIKAN LAPORAN</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                    </svg>
-                </a>
-            </div>
+        <p class="text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-slate-300">
+            Lapor Warga &bull; Dokumen Publik KIP &bull; Konawe Selatan {{ date('Y') }}
+        </p>
+
+        {{-- Crisp Minimalist Action Row --}}
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+            <a href="{{ route('pengaduan.index') }}"
+               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm hover:bg-[#FFB703] transition-colors shadow-lg">
+                <span>Ajukan Aspirasi &amp; Aduan</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </a>
+            <a href="{{ route('dokumen.index') }}"
+               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs sm:text-sm backdrop-blur-xs transition-colors">
+                <span>Unduh Dokumen Publik</span>
+            </a>
         </div>
     </div>
 </section>

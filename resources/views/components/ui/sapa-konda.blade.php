@@ -61,7 +61,7 @@
         </div>
 
         <!-- Messages Body -->
-        <div id="sapa-messages-container" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-[#FFF8E7]/20">
+        <div id="sapa-messages-container" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-[#F4F8FD]">
             <!-- Bot Welcome Bubble -->
             <div class="flex items-start gap-2.5">
                 <div class="w-7 h-7 rounded-full bg-[#FFB703] text-[#1B4332] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
@@ -76,7 +76,7 @@
         </div>
 
         <!-- Typing Indicator (Hidden by default) -->
-        <div id="sapa-typing" class="hidden px-4 py-2 bg-[#FFF8E7]/20 text-[11px] text-gray-500 italic flex items-center gap-2">
+        <div id="sapa-typing" class="hidden px-4 py-2 bg-[#F4F8FD] text-[11px] text-slate-500 italic flex items-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-bounce"></span>
             <span>Sapa Konda sedang mengetik...</span>
         </div>

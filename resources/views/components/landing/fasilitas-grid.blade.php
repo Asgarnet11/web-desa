@@ -35,7 +35,7 @@
     ];
 @endphp
 
-<section id="fasilitas" class="py-20 lg:py-28 bg-white">
+<section id="fasilitas" class="py-16 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <!-- Section Header with Right Button (Reference Fidelity) -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
@@ -62,7 +62,7 @@
                     $foto = $item->foto ?? 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80';
                     $kategoriNama = $item->kategori?->nama ?? 'Fasilitas Umum';
                 @endphp
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/90 shadow-sm hover:shadow-lg transition-all group flex flex-col justify-between">
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-sky-300 shadow-xs hover:shadow-md transition-all group flex flex-col justify-between">
                     <div>
                         <!-- Facility Photo -->
                         <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
@@ -112,7 +112,7 @@
                 </div>
             @empty
                 @foreach($defaultFasilitas as $def)
-                    <div class="bg-white rounded-2xl overflow-hidden border border-gray-200/90 shadow-sm hover:shadow-lg transition-all group flex flex-col justify-between">
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-sky-300 shadow-xs hover:shadow-md transition-all group flex flex-col justify-between">
                         <div>
                             <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
                                 <img src="{{ $def['foto'] }}" 

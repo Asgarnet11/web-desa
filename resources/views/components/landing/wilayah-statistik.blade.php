@@ -13,7 +13,7 @@
     $pendidikan = $rincian['pendidikan'] ?? ['SD/Sederajat' => 0, 'SMP/Sederajat' => 0, 'SMA/SMK' => 0, 'Diploma/Sarjana' => 0];
 @endphp
 
-<section id="statistik" class="py-16 md:py-24 bg-[#FFF8E7]">
+<section id="statistik" class="py-16 lg:py-24 bg-white border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-6 space-y-12">
         <div class="max-w-2xl space-y-3">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#219EBC]/15 text-[#17708A] text-xs font-bold uppercase tracking-wider">
@@ -30,7 +30,7 @@
         <!-- Gender & Age Composition Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <!-- Gender Ratio Card -->
-            <div class="lg:col-span-5 bg-white rounded-[32px] p-7 border border-[#52B788]/20 shadow-soft space-y-6">
+            <div class="lg:col-span-5 bg-[#F4F8FD] rounded-2xl p-7 border border-slate-200/90 space-y-6">
                 <h3 class="font-display font-bold text-lg text-[#1B4332]">Komposisi Jenis Kelamin</h3>
                 
                 <div class="grid grid-cols-2 gap-4">
@@ -72,11 +72,11 @@
             <!-- Education and Social Conditions -->
             <div class="lg:col-span-7 space-y-6">
                 <!-- Education Card -->
-                <div class="bg-white rounded-[32px] p-7 border border-[#52B788]/20 shadow-soft space-y-4">
+                <div class="bg-[#F4F8FD] rounded-2xl p-7 border border-slate-200/90 space-y-4">
                     <h3 class="font-display font-bold text-lg text-[#1B4332]">Tingkat Pendidikan Warga</h3>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                         @foreach($pendidikan as $jenjang => $total)
-                            <div class="p-4 rounded-2xl bg-[#FFF8E7] border border-[#52B788]/20">
+                            <div class="p-4 rounded-xl bg-white border border-slate-200/90">
                                 <span class="text-[11px] font-bold text-[#17708A] uppercase">{{ $jenjang }}</span>
                                 <div class="font-display font-bold text-xl text-[#1B4332] mt-1">
                                     {{ number_format($total, 0, ',', '.') }}
@@ -88,7 +88,7 @@
                 </div>
 
                 <!-- Social & Disaster Status -->
-                <div class="bg-gradient-to-r from-[#1B4332] to-[#2D6A4F] text-[#FFF8E7] rounded-[32px] p-7 shadow-soft space-y-4">
+                <div class="bg-[#0F172A] text-white rounded-2xl p-7 border border-slate-800 space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="font-display font-bold text-lg text-white">Status Ketahanan Sosial & Bencana</h3>
                         <span class="px-3 py-1 rounded-full bg-[#52B788] text-[#1B4332] text-xs font-bold">Mandiri & Siaga</span>

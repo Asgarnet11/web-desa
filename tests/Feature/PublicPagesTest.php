@@ -27,6 +27,9 @@ class PublicPagesTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Kelurahan Konda');
         $response->assertSee('Harmoni Warga');
+        $response->assertSee('galeri-coverflow');
+        $response->assertSee('documentation-highlight-banner');
+        $response->assertDontSee('bg-[#FFF8E7]');
     }
 
     public function test_peta_page_renders_successfully(): void
@@ -57,12 +60,16 @@ class PublicPagesTest extends TestCase
     {
         $response = $this->get(route('berita.index'));
         $response->assertStatus(200);
+        $response->assertSee('berita-featured-lead');
+        $response->assertSee('berita-editorial-grid');
+        $response->assertDontSee('bg-[#FFF8E7]');
 
         $berita = Berita::first();
         if ($berita) {
             $showResponse = $this->get(route('berita.show', $berita->slug));
             $showResponse->assertStatus(200);
             $showResponse->assertSee($berita->judul);
+            $showResponse->assertSee('berita-article-hero');
 
             $searchResponse = $this->get(route('berita.index', ['q' => substr($berita->judul, 0, 5)]));
             $searchResponse->assertStatus(200);

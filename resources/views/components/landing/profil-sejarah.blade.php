@@ -8,24 +8,21 @@
     $officePhoto = $profil?->foto_kantor ?? 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1000&q=80';
 @endphp
 
-<section id="profil" class="py-20 lg:py-28 bg-[#FDFDFC]">
+<section id="profil" class="py-16 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <!-- Left Column: Framed Image (Visual Reference Fidelity) -->
             <div class="lg:col-span-6">
                 <div class="relative group">
-                    <!-- Subtle background decoration shadow -->
-                    <div class="absolute -inset-2 bg-gradient-to-r from-[#2D6A4F]/20 to-[#FFB703]/20 rounded-3xl blur-lg opacity-70 group-hover:opacity-100 transition duration-500"></div>
-                    
-                    <div class="relative rounded-2xl overflow-hidden border border-gray-200/80 shadow-lg bg-gray-100 aspect-[4/3]">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-100 aspect-[4/3]">
                         <img src="{{ $officePhoto }}" 
                              alt="Kantor Kelurahan Konda dan Kebersamaan Warga" 
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
 
                     <!-- Small floating badge at bottom left -->
-                    <div class="absolute -bottom-5 left-6 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-gray-200 shadow-md flex items-center gap-2.5">
-                        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
+                    <div class="absolute -bottom-5 left-6 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-slate-200 shadow-md flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></span>
                         <span class="text-xs font-bold text-[#1B4332]">Pelayanan Aktif &middot; Senin &ndash; Jumat</span>
                     </div>
                 </div>

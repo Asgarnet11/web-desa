@@ -6,7 +6,7 @@
     $fasilitasCount = $data['fasilitas']?->count() ?? 0;
 @endphp
 
-<section id="peta" class="py-20 lg:py-28 bg-[#F4F6F4]">
+<section id="peta" class="py-16 lg:py-24 bg-[#F4F8FD] border-y border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
         <!-- Section Title Header -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

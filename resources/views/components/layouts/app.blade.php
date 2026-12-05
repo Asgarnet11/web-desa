@@ -15,32 +15,29 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="bg-[#F8F9FA] text-[#1F2D26] font-sans antialiased min-h-[100dvh] flex flex-col selection:bg-[#FFB703] selection:text-[#1B4332] overflow-x-hidden">
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased min-h-[100dvh] flex flex-col selection:bg-[#FFB703] selection:text-[#0F172A] overflow-x-hidden">
 
-    <!-- Crisis / Emergency Dynamic Alert Banner (Dismissible) -->
-    <div id="crisis-alert-bar" class="bg-gradient-to-r from-amber-600 via-rose-600 to-amber-700 text-white text-xs px-4 py-2 border-b border-rose-800 shadow-xs relative z-50">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 overflow-hidden">
-                <span class="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-white/20 text-white animate-pulse">
-                    ⚠️
+    <!-- Top Utility Bar (Single Crisp Editorial Strip + 24H SOS Trigger) -->
+    <div class="bg-[#0F172A] text-slate-200 text-[11px] font-medium border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 bg-rose-950/60 border-b border-rose-900/50 hidden sm:flex items-center justify-between gap-3" id="crisis-alert-bar">
+            <div class="flex items-center gap-2 overflow-hidden">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px] uppercase tracking-wider flex-shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                    Siaga 24 Jam
                 </span>
-                <p class="truncate text-[11px] sm:text-xs">
-                    <strong class="font-bold">POSKO SIAGA 24 JAM:</strong> Tim Trantib & Satgas Kebencanaan Kelurahan Konda siaga penuh. Hubungi Call Center 112 atau Hotline Posko untuk kondisi darurat.
+                <p class="truncate text-[11px] text-rose-100">
+                    <strong class="font-semibold text-white">Posko Trantib &amp; Kebencanaan Konda:</strong> Hubungi Call Center 112 atau daftar kontak darurat wilayah.
                 </p>
             </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
-                <button type="button" onclick="document.getElementById('sos-modal').classList.remove('hidden')" class="px-2.5 py-1 bg-white text-rose-700 hover:bg-rose-50 font-black text-[10px] uppercase rounded tracking-wider shadow-2xs transition-colors">
-                    Daftar Kontak
+            <div class="flex items-center gap-3 flex-shrink-0">
+                <button type="button" onclick="document.getElementById('sos-modal').classList.remove('hidden')" class="text-[11px] font-semibold text-white underline underline-offset-2 hover:text-[#FFB703] transition-colors">
+                    Daftar Kontak Darurat
                 </button>
-                <button type="button" onclick="document.getElementById('crisis-alert-bar').style.display='none'" class="text-white/80 hover:text-white p-0.5 text-base leading-none" title="Tutup Notifikasi">
+                <button type="button" onclick="document.getElementById('crisis-alert-bar').style.display='none'" class="text-rose-200/80 hover:text-white leading-none text-sm" title="Tutup Notifikasi" aria-label="Tutup Notifikasi">
                     &times;
                 </button>
             </div>
         </div>
-    </div>
-
-    <!-- Top Header Bar (Dark Forest Green - Single Clean Non-Wrapping Line) -->
-    <div class="bg-[#1B4332] text-[#FFF8E7] text-[11px] font-medium border-b border-[#2D6A4F]/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-3">
             <!-- Left Info (Phone, Email, Address - Responsive with whitespace-nowrap) -->
             <div class="flex items-center gap-3 sm:gap-5 text-white/90 overflow-hidden">
@@ -103,7 +100,7 @@
     </div>
 
     <!-- Main Navigation Bar (Clean White - Grouped Items & Mobile Drawer) -->
-    <header class="bg-white sticky top-0 z-40 border-b border-gray-200 shadow-sm transition-all">
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/80 transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand / Official Crest -->
@@ -421,91 +418,103 @@
     </footer>
 
     <!-- SOS 24 Jam Emergency Contacts Modal -->
-    <div id="sos-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-gray-100 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-start justify-between gap-4 pb-3 border-b border-gray-100">
+    <div id="sos-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl flex-shrink-0">
-                        🚨
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     </div>
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600 block">Siaga Tanggap Darurat 24 Jam</span>
-                        <h3 class="font-serif font-black text-xl text-[#1B4332]">Kontak Gawat Darurat</h3>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Kontak Gawat Darurat</h3>
                     </div>
                 </div>
-                <button type="button" onclick="document.getElementById('sos-modal').classList.add('hidden')" class="text-gray-400 hover:text-gray-700 p-1 rounded-full text-2xl leading-none">
+                <button type="button" onclick="document.getElementById('sos-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg text-2xl leading-none" aria-label="Tutup">
                     &times;
                 </button>
             </div>
 
-            <p class="text-xs text-gray-600 leading-relaxed">
+            <p class="text-xs text-slate-600 leading-relaxed">
                 Sentuh salah satu nomor di bawah untuk langsung terhubung dengan unit layanan darurat terdekat di wilayah Kelurahan Konda.
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <!-- 112 Konawe Selatan -->
-                <a href="tel:112" class="p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors flex items-center justify-between group">
+                <a href="tel:112" class="p-3.5 rounded-xl bg-rose-50/70 hover:bg-rose-50 border border-rose-200 transition-colors flex items-center justify-between group">
                     <div>
                         <span class="text-[10px] text-rose-600 font-bold block uppercase">Bebas Pulsa</span>
-                        <strong class="font-bold text-gray-900 block text-sm">Call Center 112</strong>
-                        <span class="text-[10px] text-gray-500">Kedaruratan Konawe Selatan</span>
+                        <strong class="font-bold text-slate-900 block text-sm">Call Center 112</strong>
+                        <span class="text-[10px] text-slate-500">Kedaruratan Konawe Selatan</span>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform">📞</span>
+                    <span class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    </span>
                 </a>
 
                 <!-- Bhabinkamtibmas -->
-                <a href="tel:08114051110" class="p-3.5 rounded-2xl bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors flex items-center justify-between group">
+                <a href="tel:08114051110" class="p-3.5 rounded-xl bg-sky-50/70 hover:bg-sky-50 border border-sky-200 transition-colors flex items-center justify-between group">
                     <div>
-                        <span class="text-[10px] text-blue-600 font-bold block uppercase">Kepolisian / Polsek</span>
-                        <strong class="font-bold text-gray-900 block text-sm">Bhabinkamtibmas Konda</strong>
-                        <span class="text-[10px] text-gray-500">Polsek Konda &bull; 24 Jam</span>
+                        <span class="text-[10px] text-sky-700 font-bold block uppercase">Kepolisian / Polsek</span>
+                        <strong class="font-bold text-slate-900 block text-sm">Bhabinkamtibmas Konda</strong>
+                        <span class="text-[10px] text-slate-500">Polsek Konda &bull; 24 Jam</span>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform">👮</span>
+                    <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </span>
                 </a>
 
                 <!-- Babinsa -->
-                <a href="tel:08114051112" class="p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors flex items-center justify-between group">
+                <a href="tel:08114051112" class="p-3.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-200 transition-colors flex items-center justify-between group">
                     <div>
-                        <span class="text-[10px] text-emerald-600 font-bold block uppercase">TNI / Koramil</span>
-                        <strong class="font-bold text-gray-900 block text-sm">Babinsa Konda</strong>
-                        <span class="text-[10px] text-gray-500">Koramil Konda &bull; 24 Jam</span>
+                        <span class="text-[10px] text-emerald-700 font-bold block uppercase">TNI / Koramil</span>
+                        <strong class="font-bold text-slate-900 block text-sm">Babinsa Konda</strong>
+                        <span class="text-[10px] text-slate-500">Koramil Konda &bull; 24 Jam</span>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform">🎖️</span>
+                    <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </span>
                 </a>
 
                 <!-- Puskesmas -->
-                <a href="tel:04013124568" class="p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors flex items-center justify-between group">
+                <a href="tel:04013124568" class="p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors flex items-center justify-between group">
                     <div>
-                        <span class="text-[10px] text-sky-600 font-bold block uppercase">Medis / Ambulans</span>
-                        <strong class="font-bold text-gray-900 block text-sm">Puskesmas Konda</strong>
-                        <span class="text-[10px] text-gray-500">Unit UGD & Ambulans</span>
+                        <span class="text-[10px] text-sky-700 font-bold block uppercase">Medis / Ambulans</span>
+                        <strong class="font-bold text-slate-900 block text-sm">Puskesmas Konda</strong>
+                        <span class="text-[10px] text-slate-500">Unit UGD &amp; Ambulans</span>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-sky-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform">🚑</span>
+                    <span class="w-8 h-8 rounded-lg bg-[#0284C7] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    </span>
                 </a>
 
                 <!-- Damkar -->
-                <a href="tel:113" class="p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors flex items-center justify-between group">
+                <a href="tel:113" class="p-3.5 rounded-xl bg-amber-50/70 hover:bg-amber-50 border border-amber-200 transition-colors flex items-center justify-between group">
                     <div>
                         <span class="text-[10px] text-amber-700 font-bold block uppercase">Kebakaran</span>
-                        <strong class="font-bold text-gray-900 block text-sm">Damkar Konawe Selatan (113)</strong>
-                        <span class="text-[10px] text-gray-500">Damkar Kab. Konawe Selatan</span>
+                        <strong class="font-bold text-slate-900 block text-sm">Damkar Konawe Selatan (113)</strong>
+                        <span class="text-[10px] text-slate-500">Damkar Kab. Konawe Selatan</span>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform">🚒</span>
+                    <span class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                    </span>
                 </a>
 
                 <!-- PLN Gangguan -->
-                <a href="tel:123" class="p-3.5 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 transition-colors flex items-center justify-between group">
+                <a href="tel:123" class="p-3.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-50 border border-indigo-200 transition-colors flex items-center justify-between group">
                     <div>
-                        <span class="text-[10px] text-purple-600 font-bold block uppercase">Kelistrikan</span>
-                        <strong class="font-bold text-gray-900 block text-sm">PLN Gangguan (123)</strong>
-                        <span class="text-[10px] text-gray-500">Pohon tumbang & kabel</span>
+                        <span class="text-[10px] text-indigo-700 font-bold block uppercase">Kelistrikan</span>
+                        <strong class="font-bold text-slate-900 block text-sm">PLN Gangguan (123)</strong>
+                        <span class="text-[10px] text-slate-500">Pohon tumbang &amp; kabel</span>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center group-hover:scale-110 transition-transform">⚡</span>
+                    <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </span>
                 </a>
             </div>
 
-            <div class="pt-3 border-t border-gray-100 text-center">
-                <button type="button" onclick="document.getElementById('sos-modal').classList.add('hidden')" class="px-6 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-xs hover:bg-gray-200 transition-colors">
+            <div class="pt-3 border-t border-slate-100 text-center">
+                <button type="button" onclick="document.getElementById('sos-modal').classList.add('hidden')" class="px-6 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200 transition-colors">
                     Tutup Jendela Darurat
                 </button>
             </div>

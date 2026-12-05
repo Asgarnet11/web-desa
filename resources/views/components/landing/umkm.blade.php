@@ -31,7 +31,7 @@
         <!-- UMKM Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach($umkmList as $u)
-                <div class="bg-white rounded-[32px] overflow-hidden border border-[#52B788]/20 shadow-soft shadow-hover flex flex-col justify-between">
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-sky-300 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
                         <!-- Photo -->
                         <div class="aspect-[16/10] overflow-hidden bg-gray-100 relative">
@@ -59,7 +59,7 @@
                             <a href="https://wa.me/62{{ ltrim($u->kontak_wa, '0') }}" 
                                target="_blank" 
                                rel="noopener noreferrer"
-                               class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#2D6A4F] text-[#FFF8E7] text-xs font-bold hover:bg-[#1B4332] transition-colors shadow-sm">
+                               class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-semibold hover:bg-[#0284C7] transition-colors">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                                 </svg>

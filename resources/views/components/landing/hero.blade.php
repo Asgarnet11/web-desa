@@ -42,7 +42,7 @@
 
 <div class="relative bg-white" id="hero-carousel-container">
     <!-- Hero Banner with Background Image & Gradient Overlay -->
-    <section class="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[640px] flex items-center overflow-hidden bg-[#143527]">
+    <section class="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[600px] flex items-center overflow-hidden bg-[#0F172A]">
         <!-- Background Slides with Smooth Opacity Crossfade -->
         @foreach($slides as $index => $slide)
             <div class="hero-bg-slide absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out {{ $index === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none' }}" data-slide="{{ $index }}">
@@ -60,23 +60,23 @@
         <button type="button" 
                 id="hero-prev-btn" 
                 aria-label="Slide Sebelumnya" 
-                class="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/60 border border-white/20 text-white items-center justify-center transition-all backdrop-blur-sm shadow-md cursor-pointer hover:scale-105 active:scale-95">
+                class="hidden sm:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-black/60 border border-white/20 text-white items-center justify-center transition-all backdrop-blur-sm shadow-md cursor-pointer hover:scale-105 active:scale-95">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
         </button>
         <button type="button" 
                 id="hero-next-btn" 
                 aria-label="Slide Selanjutnya" 
-                class="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 hover:bg-black/60 border border-white/20 text-white items-center justify-center transition-all backdrop-blur-sm shadow-md cursor-pointer hover:scale-105 active:scale-95">
+                class="hidden sm:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-black/60 border border-white/20 text-white items-center justify-center transition-all backdrop-blur-sm shadow-md cursor-pointer hover:scale-105 active:scale-95">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </button>
 
         <!-- Hero Content Container -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 lg:py-24 w-full pb-28 sm:pb-32 lg:pb-36">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-16 lg:px-20 py-16 sm:py-20 lg:py-24 w-full pb-28 sm:pb-32 lg:pb-36">
             @foreach($slides as $index => $slide)
                 <div class="hero-content-slide max-w-3xl space-y-5 sm:space-y-6 transition-all duration-700 ease-out {{ $index === 0 ? 'block' : 'hidden opacity-0' }}" data-slide="{{ $index }}">
                     <!-- Small Tagline Badge -->
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#FFB703] text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-[#FFB703] animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#FFB703]"></span>
                         <span>{!! $slide['badge'] !!}</span>
                     </div>
 
@@ -126,7 +126,7 @@
 
     <!-- Signature Overlapping Floating Card Bar (5 Highlights - Responsive) -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-12 sm:-mt-16 lg:-mt-20 relative z-30 mb-8 sm:mb-12">
-        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-slate-900/10 border border-gray-100 p-4 sm:p-6 lg:p-7">
+        <div class="bg-white rounded-2xl shadow-lg shadow-slate-900/10 border border-slate-200/90 p-4 sm:p-6 lg:p-7">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-0 lg:divide-x lg:divide-gray-100">
                 <!-- Item 1: Pelayanan Digital -->
                 <div class="flex items-center gap-3.5 lg:px-4 py-2 sm:py-3 rounded-xl bg-gray-50/70 sm:bg-transparent">

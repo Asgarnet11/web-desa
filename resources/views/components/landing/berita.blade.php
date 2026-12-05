@@ -7,7 +7,7 @@
     $agendaList = $data['agenda'] ?? collect();
 @endphp
 
-<section id="berita" class="py-16 md:py-24 bg-[#FFF8E7]">
+<section id="berita" class="py-16 lg:py-24 bg-[#F4F8FD] border-y border-slate-200/70">
     <div class="max-w-7xl mx-auto px-6 space-y-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="space-y-3">
@@ -32,7 +32,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <!-- 1. Berita Utama (Featured Large Card) -->
             @if($beritaUtama)
-                <div class="lg:col-span-5 bg-white rounded-[32px] overflow-hidden border border-[#52B788]/20 shadow-soft shadow-hover flex flex-col justify-between">
+                <div class="lg:col-span-5 bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-sky-300 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
                         <div class="aspect-[16/10] overflow-hidden bg-gray-100">
                             <img src="{{ $beritaUtama->foto ?? 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=80' }}" 
@@ -72,7 +72,7 @@
             <!-- 2. Berita Sekunder (Middle Stack) -->
             <div class="lg:col-span-4 space-y-6">
                 @foreach($beritaLain as $b)
-                    <div class="bg-white rounded-[28px] p-5 border border-[#52B788]/20 shadow-soft shadow-hover space-y-3">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 hover:border-sky-300 shadow-xs hover:shadow-md transition-all space-y-3">
                         <div class="flex items-center gap-2">
                             <span class="px-2 py-0.5 rounded-full bg-[#219EBC]/15 text-[#17708A] text-[10px] font-bold">
                                 {{ $b->kategori }}
@@ -94,7 +94,7 @@
             </div>
 
             <!-- 3. Agenda Mendatang (Right Column List) -->
-            <div class="lg:col-span-3 bg-white rounded-[32px] p-6 border border-[#52B788]/20 shadow-soft space-y-5">
+            <div class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs space-y-5">
                 <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                     <h3 class="font-display font-bold text-base text-[#1B4332]">Agenda Warga</h3>
                     <span class="w-2.5 h-2.5 rounded-full bg-[#FFB703]"></span>
@@ -102,8 +102,8 @@
 
                 <div class="space-y-4">
                     @forelse($agendaList as $agenda)
-                        <div class="flex items-start gap-3.5 p-3 rounded-2xl bg-[#FFF8E7]/60 border border-[#52B788]/15">
-                            <div class="w-12 h-12 rounded-2xl bg-[#1B4332] text-[#FFF8E7] flex-shrink-0 flex flex-col items-center justify-center text-center">
+                        <div class="flex items-start gap-3.5 p-3 rounded-xl bg-[#F4F8FD] border border-slate-200/80">
+                            <div class="w-12 h-12 rounded-xl bg-[#0F172A] text-white flex-shrink-0 flex flex-col items-center justify-center text-center">
                                 <span class="text-xs font-bold uppercase leading-none">{{ $agenda->tanggal_mulai->format('M') }}</span>
                                 <span class="font-display font-bold text-sm leading-none mt-0.5">{{ $agenda->tanggal_mulai->format('d') }}</span>
                             </div>

@@ -8,7 +8,7 @@
     <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <!-- Left: Formulir Pengaduan Warga -->
-            <div class="lg:col-span-7 bg-[#FFF8E7] rounded-[36px] p-8 md:p-10 border border-[#52B788]/20 shadow-soft space-y-6">
+            <div class="lg:col-span-7 bg-[#F4F8FD] rounded-2xl p-8 md:p-10 border border-slate-200/90 shadow-xs space-y-6">
                 <div class="space-y-2">
                     <span class="inline-block px-3 py-1 rounded-full bg-[#B3361A]/15 text-[#B3361A] text-xs font-bold uppercase tracking-wider">
                         Kanal Pengaduan & Aspirasi
@@ -91,7 +91,7 @@
 
             <!-- Right: Kantor Info & Peta Lokasi -->
             <div class="lg:col-span-5 space-y-6">
-                <div class="bg-white rounded-[36px] p-8 border border-[#52B788]/20 shadow-soft space-y-6">
+                <div class="bg-white rounded-2xl p-8 border border-slate-200/90 shadow-xs space-y-6">
                     <div class="space-y-2">
                         <span class="text-xs font-bold text-[#2D6A4F] uppercase tracking-wider">Pusat Layanan Warga</span>
                         <h3 class="font-display font-bold text-2xl text-[#1B4332]">Kantor Kelurahan</h3>
@@ -124,7 +124,7 @@
                     <div class="pt-2 flex flex-wrap gap-3">
                         <a href="https://wa.me/62{{ ltrim($profil?->kontak_whatsapp ?? '08114051938', '0') }}" 
                            target="_blank" 
-                           class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#2D6A4F] text-[#FFF8E7] text-xs font-bold hover:bg-[#1B4332] transition-colors">
+                           class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-[#0284C7] transition-colors">
                             <span>Hubungi via WhatsApp</span>
                         </a>
                     </div>
