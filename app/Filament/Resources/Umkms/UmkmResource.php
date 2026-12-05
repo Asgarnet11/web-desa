@@ -19,6 +19,8 @@ class UmkmResource extends Resource
 {
     protected static ?string $model = Umkm::class;
 
+    protected static ?string $recordTitleAttribute = 'nama_usaha';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
 
     protected static string|UnitEnum|null $navigationGroup = 'Pelayanan & Aspirasi Warga';

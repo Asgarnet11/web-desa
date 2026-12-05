@@ -19,6 +19,8 @@ class DokumenPublikResource extends Resource
 {
     protected static ?string $model = DokumenPublik::class;
 
+    protected static ?string $recordTitleAttribute = 'judul';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentDuplicate;
 
     protected static string|UnitEnum|null $navigationGroup = 'Pelayanan & Aspirasi Warga';

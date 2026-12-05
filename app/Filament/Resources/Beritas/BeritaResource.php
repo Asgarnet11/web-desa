@@ -19,6 +19,8 @@ class BeritaResource extends Resource
 {
     protected static ?string $model = Berita::class;
 
+    protected static ?string $recordTitleAttribute = 'judul';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
 
     protected static string|UnitEnum|null $navigationGroup = 'Pelayanan & Aspirasi Warga';

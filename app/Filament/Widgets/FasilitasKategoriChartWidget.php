@@ -44,8 +44,8 @@ class FasilitasKategoriChartWidget extends ChartWidget
                 [
                     'label' => 'Titik Fasilitas',
                     'data' => $kategori->pluck('fasilitas_count')->toArray(),
-                    'backgroundColor' => '#1B4332',
-                    'borderRadius' => 4,
+                    'backgroundColor' => '#0284C7',
+                    'borderRadius' => 6,
                     'barThickness' => 16,
                 ],
             ],

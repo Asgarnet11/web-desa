@@ -20,6 +20,8 @@ class PengaduanResource extends Resource
 {
     protected static ?string $model = Pengaduan::class;
 
+    protected static ?string $recordTitleAttribute = 'judul';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
     protected static string|UnitEnum|null $navigationGroup = 'Pelayanan & Aspirasi Warga';

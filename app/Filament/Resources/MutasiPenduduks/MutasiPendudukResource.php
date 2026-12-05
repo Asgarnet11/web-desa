@@ -21,6 +21,8 @@ class MutasiPendudukResource extends Resource
 {
     protected static ?string $model = MutasiPenduduk::class;
 
+    protected static ?string $recordTitleAttribute = 'kode_registrasi';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowsRightLeft;
 
     protected static string|UnitEnum|null $navigationGroup = 'Kependudukan & Demografi';

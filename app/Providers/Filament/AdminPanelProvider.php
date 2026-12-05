@@ -20,11 +20,13 @@ use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Icons\Heroicon;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -42,15 +44,24 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(fn () => view('filament.components.brand-logo'))
             ->brandLogoHeight('2.25rem')
             ->colors([
-                'primary' => '#1B4332',
-                'success' => '#166534',
-                'warning' => '#B45309',
-                'info' => '#0369A1',
-                'danger' => '#B91C1C',
+                'primary' => '#0284C7',
+                'info' => '#2563EB',
+                'success' => '#16A34A',
+                'warning' => '#D97706',
+                'danger' => '#DC2626',
             ])
             ->font('Plus Jakarta Sans')
+            ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->sidebarCollapsibleOnDesktop()
             ->collapsibleNavigationGroups()
+            ->renderHook(
+                PanelsRenderHook::SIDEBAR_NAV_START,
+                fn (): string => Auth::check() ? view('filament.components.sidebar-primary-action')->render() : '',
+            )
+            ->renderHook(
+                PanelsRenderHook::SIDEBAR_FOOTER,
+                fn (): string => Auth::check() ? view('filament.components.sidebar-metrics-footer')->render() : '',
+            )
             ->navigationGroups([
                 NavigationGroup::make('Pelayanan & Aspirasi Warga'),
                 NavigationGroup::make('Geospasial & Peta'),

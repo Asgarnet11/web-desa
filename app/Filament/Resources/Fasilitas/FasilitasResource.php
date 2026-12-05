@@ -19,6 +19,8 @@ class FasilitasResource extends Resource
 {
     protected static ?string $model = Fasilitas::class;
 
+    protected static ?string $recordTitleAttribute = 'nama';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
 
     protected static string|UnitEnum|null $navigationGroup = 'Geospasial & Peta';

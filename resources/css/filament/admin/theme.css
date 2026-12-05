@@ -42,73 +42,347 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Framed-Sheet Civic Chrome (Light Mode) */
-html:not(.dark) .fi-body {
-    background-color: #f4f6f4;
-}
-
-html:not(.dark) .fi-sidebar,
-html:not(.dark) .fi-topbar {
-    background-color: #f4f6f4;
-    border-color: #e4e7e4;
-}
-
-html:not(.dark) .fi-sidebar-header {
-    background-color: #f4f6f4;
-    box-shadow: none;
-    border-bottom: 1px solid #e4e7e4;
+/* ==========================================================================
+   Google Drive-Inspired Shell: White Topbar + Centered Pill Search
+   ========================================================================== */
+html:not(.dark) .fi-body,
+html:not(.dark) .fi-layout {
+    background-color: #ffffff;
 }
 
 html:not(.dark) .fi-topbar {
-    box-shadow: none;
-    border-bottom: 1px solid #e4e7e4;
+    background-color: #ffffff;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    border-bottom: 1px solid #f1f5f9;
 }
 
-/* White Inset Content Sheet on Desktop */
 @media (min-width: 1024px) {
+    html:not(.dark) .fi-topbar {
+        border-bottom-color: transparent;
+    }
+
+    .fi-topbar-end {
+        flex: 1 1 0%;
+        justify-content: flex-end;
+    }
+
+    .fi-topbar-end .fi-global-search-ctn {
+        margin-inline: auto;
+        width: 100%;
+        max-width: 28rem;
+    }
+}
+
+@media (max-width: 1023px) {
+    .fi-topbar-end {
+        gap: 0.5rem;
+    }
+
+    .fi-topbar-end .fi-global-search-ctn {
+        width: auto;
+        min-width: 0;
+        flex: 1 1 auto;
+        max-width: 12.5rem;
+    }
+}
+
+/* Pill-Shaped Global Search Bar */
+html:not(.dark) .fi-global-search-field .fi-input-wrp {
+    background-color: #f1f5f9 !important;
+    border: 1px solid transparent !important;
+    border-radius: 9999px !important;
+    box-shadow: none !important;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+html:not(.dark) .fi-global-search-field .fi-input-wrp:hover {
+    background-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .fi-global-search-field .fi-input-wrp:focus-within {
+    background-color: #ffffff !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14) !important;
+}
+
+html.dark .fi-topbar,
+html.dark .fi-body,
+html.dark .fi-layout {
+    background-color: #0b1120;
+    border-color: #1e293b;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Curved Royal/Service Blue Sidebar (Desktop Curved Card + Mobile Blue Drawer)
+   ========================================================================== */
+html:not(.dark) .fi-sidebar {
+    background: linear-gradient(180deg, #0284c7 0%, #0369a1 52%, #1e3a8a 100%) !important;
+    color: #ffffff;
+}
+
+html.dark .fi-sidebar {
+    background: linear-gradient(180deg, #075985 0%, #0f172a 100%) !important;
+    color: #f8fafc;
+}
+
+@media (min-width: 1024px) {
+    .fi-sidebar {
+        border-top-right-radius: 36px;
+        box-shadow: 8px 0 28px -14px rgba(2, 132, 199, 0.3);
+        overflow-x: hidden;
+    }
+
     html:not(.dark) .fi-main-ctn {
-        background-color: #f4f6f4;
-        padding: 0 0.625rem 0.625rem 0;
+        background-color: #ffffff;
+        padding: 0 1.25rem 1.5rem 1.25rem;
     }
 
     html:not(.dark) .fi-main {
         background-color: #ffffff;
-        border: 1px solid #e4e7e4;
-        border-radius: 0.875rem;
+        border: none;
         min-height: calc(100dvh - 4.75rem);
     }
-}
 
-/* Neutral Architectural Dark Mode */
-html.dark .fi-body {
-    background-color: #0b0d0c;
-}
+    html.dark .fi-main-ctn {
+        background-color: #0b1120;
+        padding: 0 1.25rem 1.5rem 1.25rem;
+    }
 
-html.dark .fi-sidebar,
-html.dark .fi-topbar,
-html.dark .fi-sidebar-header {
-    background-color: #0b0d0c;
-    border-color: #202421;
-    box-shadow: none;
-}
-
-@media (min-width: 1024px) {
     html.dark .fi-main {
-        background-color: #111412;
-        border: 1px solid #202421;
-        border-radius: 0.875rem;
-        margin: 0 0.625rem 0.625rem 0;
+        background-color: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 1rem;
         min-height: calc(100dvh - 4.75rem);
     }
 }
 
-/* Crisp Hairline Cards — Flat Surfaces, Zero Heavy Drop Shadow */
+/* Mobile Slide-Over Drawer Consistency */
+@media (max-width: 1023px) {
+    .fi-sidebar {
+        border-top-right-radius: 24px;
+        border-bottom-right-radius: 24px;
+        overflow-x: hidden;
+    }
+
+    .fi-body-has-topbar .fi-sidebar-header {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: none !important;
+        --tw-ring-shadow: 0 0 #0000 !important;
+    }
+
+    .fi-sidebar .konda-brand-title {
+        color: #ffffff !important;
+    }
+
+    .fi-sidebar .konda-brand-subtitle {
+        color: rgba(224, 242, 254, 0.85) !important;
+    }
+
+    .fi-sidebar .konda-brand-mark {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .fi-sidebar .fi-sidebar-close-sidebar-btn {
+        color: #ffffff !important;
+    }
+}
+
+/* Blue Sidebar Navigation Items & Typography */
+.fi-sidebar .fi-sidebar-nav {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+    gap: 1.25rem;
+}
+
+.fi-sidebar .fi-sidebar-group-label {
+    color: rgba(224, 242, 254, 0.72) !important;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar .fi-sidebar-group-btn .fi-icon,
+.fi-sidebar .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn > .fi-icon {
+    color: rgba(224, 242, 254, 0.88) !important;
+}
+
+.fi-sidebar .fi-sidebar-item-label {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-weight: 500;
+}
+
+.fi-sidebar .fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border-radius: 0.75rem;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    border-radius: 0.75rem;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.fi-sidebar .fi-sidebar-item-badge-ctn .fi-badge {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    color: #0369a1 !important;
+    box-shadow: none !important;
+}
+
+.fi-sidebar .fi-sidebar-item-grouped-border-part,
+.fi-sidebar .fi-sidebar-item-grouped-border-part-not-first,
+.fi-sidebar .fi-sidebar-item-grouped-border-part-not-last {
+    background-color: rgba(186, 230, 253, 0.55) !important;
+}
+
+/* Floating White Primary CTA Pill (Top of Blue Sidebar) */
+.drive-sidebar-cta-wrap {
+    padding-bottom: 0.375rem;
+}
+
+.drive-sidebar-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.6875rem 1.125rem;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.3);
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.drive-sidebar-cta:hover {
+    background-color: #f0f9ff;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 28px -8px rgba(15, 23, 42, 0.36);
+}
+
+.drive-cta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 9999px;
+    background: #e0f2fe;
+    color: #0284c7;
+    flex-shrink: 0;
+}
+
+/* Footer Metrics Card inside Bottom of Blue Sidebar */
+.drive-sidebar-metrics {
+    margin: 0.5rem 1.25rem 1.25rem 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.drive-metrics-heading {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(224, 242, 254, 0.75);
+}
+
+.drive-metric-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.drive-metric-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.drive-metric-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+}
+
+.drive-metric-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: #ffffff;
+}
+
+.drive-metric-fill-alt {
+    background-color: #7dd3fc;
+}
+
+.drive-metric-sub {
+    font-size: 0.6875rem;
+    color: rgba(224, 242, 254, 0.8);
+}
+
+.drive-metrics-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    padding-top: 0.125rem;
+    transition: color 150ms ease;
+}
+
+.drive-metrics-link:hover {
+    color: #bae6fd;
+}
+
+/* Desktop Collapsed Sidebar State */
+@media (min-width: 1024px) {
+    .fi-sidebar:not(.fi-sidebar-open) .drive-cta-label,
+    .fi-sidebar:not(.fi-sidebar-open) .drive-sidebar-metrics {
+        display: none !important;
+    }
+
+    .fi-sidebar:not(.fi-sidebar-open) .drive-sidebar-cta {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        margin-inline: auto;
+    }
+}
+
+/* ==========================================================================
+   Flat & Airy Cards + Google Drive-Style Data Tables
+   ========================================================================== */
 .fi-section,
 .fi-wi-stats-overview-stat,
 .fi-ta-ctn,
 .fi-simple-main {
     box-shadow: none !important;
-    border-radius: 0.75rem !important;
+    border-radius: 1rem !important;
 }
 
 html:not(.dark) .fi-section,
@@ -116,36 +390,111 @@ html:not(.dark) .fi-wi-stats-overview-stat,
 html:not(.dark) .fi-ta-ctn,
 html:not(.dark) .fi-simple-main {
     background-color: #ffffff;
-    border: 1px solid #e4e7e4;
+    border: 1px solid #e2e8f0;
+}
+
+html:not(.dark) .fi-wi-stats-overview-stat:hover {
+    border-color: #7dd3fc;
+}
+
+html:not(.dark) .fi-ta-header-cell {
+    background-color: #f8fafc;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #64748b !important;
+}
+
+html:not(.dark) .fi-ta-row:hover {
+    background-color: rgba(224, 242, 254, 0.48) !important;
 }
 
 html.dark .fi-section,
 html.dark .fi-wi-stats-overview-stat,
 html.dark .fi-ta-ctn,
 html.dark .fi-simple-main {
-    background-color: #141815;
-    border: 1px solid #242925;
+    background-color: #111827;
+    border: 1px solid #1e293b;
 }
 
-/* Clean Login Shell Ground */
+/* ==========================================================================
+   Split Login Page (Niagahoster Member Area Aesthetic)
+   ========================================================================== */
 html:not(.dark) .fi-simple-layout {
-    background-color: #f3f5f3;
+    background: radial-gradient(circle at 12% 18%, #e0f2fe 0%, #f1f5f9 45%, #e2e8f0 100%);
 }
 
 html.dark .fi-simple-layout {
-    background-color: #0b0d0c;
+    background-color: #090d16;
 }
 
-/* Tighten Login Header Spacing */
-.fi-simple-header {
-    gap: 0.375rem;
+.fi-simple-main-ctn {
+    padding-inline: 1rem;
 }
 
-.fi-simple-header-heading {
-    font-size: 1.25rem;
-    font-weight: 700;
+.fi-simple-main:has(.konda-login-card) {
+    padding: 0 !important;
+    margin-block: 1.5rem !important;
+    border-radius: 1.5rem !important;
+    overflow: hidden;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow:
+        0 25px 50px -18px rgba(2, 132, 199, 0.16),
+        0 10px 24px -10px rgba(15, 23, 42, 0.08) !important;
 }
 
-.fi-simple-header-subheading {
+html.dark .fi-simple-main:has(.konda-login-card) {
+    border-color: #1e293b !important;
+}
+
+.konda-login-card .fi-input-wrp {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1.5px solid #cbd5e1 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    transition: border-color 150ms ease;
+}
+
+html.dark .konda-login-card .fi-input-wrp {
+    border-bottom-color: #334155 !important;
+}
+
+.konda-login-card .fi-input-wrp:focus-within {
+    border-bottom-color: #0284c7 !important;
+}
+
+.konda-login-card .fi-input-wrp input {
+    padding-inline: 0.125rem !important;
+}
+
+.konda-login-card .fi-fo-field-label-ctn label {
     font-size: 0.8125rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+html.dark .konda-login-card .fi-fo-field-label-ctn label {
+    color: #cbd5e1;
+}
+
+.konda-login-card form .fi-btn.fi-color-primary,
+.konda-login-card form button[type='submit'] {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 48%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 0.625rem !important;
+    box-shadow: 0 12px 24px -8px rgba(2, 132, 199, 0.45) !important;
+    font-weight: 700 !important;
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.konda-login-card form .fi-btn.fi-color-primary:hover,
+.konda-login-card form button[type='submit']:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 16px 28px -8px rgba(2, 132, 199, 0.55) !important;
+    transform: translateY(-1px);
 }

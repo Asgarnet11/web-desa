@@ -73,6 +73,9 @@ class AuthorizationAndRolesTest extends TestCase
         $response = $this->actingAs($superAdmin)->get('/admin');
 
         $response->assertSuccessful();
+        $response->assertSee('drive-sidebar-cta');
+        $response->assertSee('drive-sidebar-metrics');
+        $response->assertSee('fi-global-search');
     }
 
     public function test_login_page_renders_with_official_identity_and_demo_switchers(): void
@@ -81,8 +84,12 @@ class AuthorizationAndRolesTest extends TestCase
 
         $response->assertSuccessful();
         $response->assertSee('Portal Aparatur Kelurahan');
+        $response->assertSee('konda-login-card');
+        $response->assertSee('konda-login-visual');
         $response->assertSee('lurah@kelurahan.test');
         $response->assertSee('operator@kelurahan.test');
+        $response->assertSee('rt01@kelurahan.test');
+        $response->assertSee('kader@kelurahan.test');
         $response->assertSee('admin@kelurahan.test');
         $response->assertSee('superadmin@kelurahan.test');
         $response->assertSee('Kepatuhan UU PDP &amp; Audit Aktif', false);
@@ -97,6 +104,7 @@ class AuthorizationAndRolesTest extends TestCase
         $response->assertSee('Pimpinan Wilayah / Lurah');
         $response->assertSee('Ruang Kendali Eksekutif');
         $response->assertSee('Pusat Komando &amp; Disposisi Eksekutif', false);
+        $response->assertSee('konda-folder-card');
     }
 
     public function test_operator_role_can_access_dashboard(): void
