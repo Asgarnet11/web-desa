@@ -6,62 +6,71 @@
     $rincian = $demografi['rincian'] ?? [];
     $lakiLaki = (int) ($demografi['laki_laki'] ?? 0);
     $perempuan = (int) ($demografi['perempuan'] ?? 0);
-    $totalPop = max(1, (int) ($demografi['total_penduduk'] ?? ($lakiLaki + $perempuan)));
+    $totalRaw = (int) ($demografi['total_penduduk'] ?? ($lakiLaki + $perempuan));
+    $totalPop = max(1, $totalRaw);
     $pctLaki = round(($lakiLaki / $totalPop) * 100, 1);
     $pctPerempuan = round(($perempuan / $totalPop) * 100, 1);
     $usia = $rincian['usia'] ?? ['0-14' => 0, '15-39' => 0, '40-64' => 0, '65+' => 0];
     $pendidikan = $rincian['pendidikan'] ?? ['SD/Sederajat' => 0, 'SMP/Sederajat' => 0, 'SMA/SMK' => 0, 'Diploma/Sarjana' => 0];
 @endphp
 
-<section id="statistik" class="py-16 lg:py-24 bg-white border-t border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-6 space-y-12">
-        <div class="max-w-2xl space-y-3">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#219EBC]/15 text-[#17708A] text-xs font-bold uppercase tracking-wider">
-                Data Statistik Agregat
+<section id="statistik" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-2 max-w-2xl">
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                    Data Kependudukan Wilayah
+                </h2>
+                <p class="text-base text-slate-700 leading-relaxed">
+                    Rekapitulasi data penduduk induk Kelurahan Konda yang tercatat resmi pada basis data administrasi kependudukan.
+                </p>
             </div>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#1B4332]">
-                Infografis Kependudukan & Kondisi Sosial
-            </h2>
-            <p class="text-sm text-[#1F2D26]/75">
-                Data agregat kependudukan terverifikasi untuk mendukung transparansi dan ketepatan perencanaan program kerja.
-            </p>
+            <a href="{{ route('satu-data.index') }}" class="text-base font-semibold text-[#1B4332] underline underline-offset-8 decoration-2 hover:text-[#0369A1] transition-colors self-start sm:self-auto whitespace-nowrap">
+                Buka Portal Satu Data
+            </a>
         </div>
 
-        <!-- Gender & Age Composition Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Gender Ratio Card -->
-            <div class="lg:col-span-5 bg-[#F4F8FD] rounded-2xl p-7 border border-slate-200/90 space-y-6">
-                <h3 class="font-display font-bold text-lg text-[#1B4332]">Komposisi Jenis Kelamin</h3>
-                
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {{-- Left 5 Columns: Figure-First Gender Summary & Age Distribution --}}
+            <div class="lg:col-span-5 bg-[#F4F8FD] p-7 sm:p-8 space-y-6">
+                <div class="flex items-baseline justify-between gap-4">
+                    <h3 class="font-display font-bold text-xl text-slate-900">Komposisi Penduduk</h3>
+                    <p class="font-display font-bold text-2xl text-[#1B4332] tabular-nums" data-count-target="{{ $totalRaw }}">
+                        {{ number_format($totalRaw, 0, ',', '.') }} Jiwa
+                    </p>
+                </div>
+
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="p-4 rounded-2xl bg-[#8ECFEA]/15 border border-[#8ECFEA]/30">
-                        <span class="text-xs font-bold text-[#17708A] uppercase">Laki-Laki</span>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-[#1B4332] tabular-nums mt-1" data-count-target="{{ $lakiLaki }}">
+                    <div class="p-5 bg-white">
+                        <p class="font-display font-bold text-3xl text-slate-900 tabular-nums" data-count-target="{{ $lakiLaki }}">
                             {{ number_format($lakiLaki, 0, ',', '.') }}
-                        </div>
-                        <span class="text-[11px] text-[#1F2D26]/70">{{ $pctLaki }}% dari total</span>
+                        </p>
+                        <p class="text-sm font-medium text-slate-700 mt-1">
+                            Laki-laki ({{ $pctLaki }}%)
+                        </p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-[#52B788]/15 border border-[#52B788]/30">
-                        <span class="text-xs font-bold text-[#2D6A4F] uppercase">Perempuan</span>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-[#1B4332] tabular-nums mt-1" data-count-target="{{ $perempuan }}">
+                    <div class="p-5 bg-white">
+                        <p class="font-display font-bold text-3xl text-slate-900 tabular-nums" data-count-target="{{ $perempuan }}">
                             {{ number_format($perempuan, 0, ',', '.') }}
-                        </div>
-                        <span class="text-[11px] text-[#1F2D26]/70">{{ $pctPerempuan }}% dari total</span>
+                        </p>
+                        <p class="text-sm font-medium text-slate-700 mt-1">
+                            Perempuan ({{ $pctPerempuan }}%)
+                        </p>
                     </div>
                 </div>
 
                 <div class="space-y-3 pt-2">
-                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#17708A]">Sebaran Kelompok Usia</h4>
-                    <div class="space-y-2 text-xs">
+                    <h4 class="font-display font-bold text-base text-slate-900">Sebaran Kelompok Usia</h4>
+                    <div class="space-y-3 text-sm">
                         @foreach($usia as $label => $jumlah)
                             <div>
-                                <div class="flex justify-between font-semibold text-[#1F2D26] mb-1">
+                                <div class="flex justify-between font-medium text-slate-800 mb-1">
                                     <span>Usia {{ $label }} Tahun</span>
-                                    <span>{{ number_format($jumlah, 0, ',', '.') }} Jiwa</span>
+                                    <span class="tabular-nums font-semibold">{{ number_format($jumlah, 0, ',', '.') }} Jiwa</span>
                                 </div>
-                                <div class="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
-                                    <div class="h-full bg-[#2D6A4F] rounded-full" style="width: {{ min(100, round(($jumlah / $totalPop) * 100 * 1.8)) }}%"></div>
+                                <div class="w-full h-2.5 bg-slate-200 overflow-hidden">
+                                    <div class="h-full bg-[#1B4332]" style="width: {{ min(100, round(($jumlah / $totalPop) * 100 * 1.8)) }}%"></div>
                                 </div>
                             </div>
                         @endforeach
@@ -69,47 +78,38 @@
                 </div>
             </div>
 
-            <!-- Education and Social Conditions -->
-            <div class="lg:col-span-7 space-y-6">
-                <!-- Education Card -->
-                <div class="bg-[#F4F8FD] rounded-2xl p-7 border border-slate-200/90 space-y-4">
-                    <h3 class="font-display font-bold text-lg text-[#1B4332]">Tingkat Pendidikan Warga</h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                        @foreach($pendidikan as $jenjang => $total)
-                            <div class="p-4 rounded-xl bg-white border border-slate-200/90">
-                                <span class="text-[11px] font-bold text-[#17708A] uppercase">{{ $jenjang }}</span>
-                                <div class="font-display font-bold text-xl text-[#1B4332] mt-1">
-                                    {{ number_format($total, 0, ',', '.') }}
-                                </div>
-                                <span class="text-[10px] text-[#1F2D26]/70">Jiwa</span>
-                            </div>
-                        @endforeach
-                    </div>
+            {{-- Right 7 Columns: Mobile-Safe Non-Overflowing Education Table --}}
+            <div class="lg:col-span-7 bg-[#F4F8FD] p-7 sm:p-8 space-y-5">
+                <div class="flex items-baseline justify-between gap-4">
+                    <h3 class="font-display font-bold text-xl text-slate-900">Tingkat Pendidikan Warga</h3>
+                    <span class="text-sm text-slate-700">{{ count($pendidikan) }} Kelompok</span>
                 </div>
 
-                <!-- Social & Disaster Status -->
-                <div class="bg-[#0F172A] text-white rounded-2xl p-7 border border-slate-800 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-display font-bold text-lg text-white">Status Ketahanan Sosial & Bencana</h3>
-                        <span class="px-3 py-1 rounded-full bg-[#52B788] text-[#1B4332] text-xs font-bold">Mandiri & Siaga</span>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 text-xs">
-                        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
-                            <span class="text-white/70 block">Penerima Bantuan PKH</span>
-                            <strong class="text-base text-[#FFB703] font-display">340 KK</strong>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
-                            <span class="text-white/70 block">Bebas Stunting Balita</span>
-                            <strong class="text-base text-[#FFB703] font-display">99.2%</strong>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
-                            <span class="text-white/70 block">Infrastruktur Baik</span>
-                            <strong class="text-base text-[#FFB703] font-display">92.5%</strong>
-                        </div>
-                    </div>
+                <div class="bg-white">
+                    <table class="w-full text-left border-collapse text-sm sm:text-base">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-sm text-slate-600">
+                                <th class="py-3.5 px-4 sm:px-5 font-semibold">Jenjang Pendidikan</th>
+                                <th class="py-3.5 px-4 sm:px-5 font-semibold text-right">Jumlah</th>
+                                <th class="py-3.5 px-4 sm:px-5 font-semibold text-right hidden sm:table-cell">Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-800">
+                            @foreach($pendidikan as $jenjang => $total)
+                                @php $pctPendidikan = round(($total / $totalPop) * 100, 1); @endphp
+                                <tr>
+                                    <td class="py-3.5 px-4 sm:px-5 font-medium text-slate-900">{{ $jenjang }}</td>
+                                    <td class="py-3.5 px-4 sm:px-5 text-right font-bold tabular-nums text-slate-900">
+                                        {{ number_format($total, 0, ',', '.') }} Jiwa
+                                        <span class="sm:hidden font-normal text-slate-600">({{ $pctPendidikan }}%)</span>
+                                    </td>
+                                    <td class="py-3.5 px-4 sm:px-5 text-right tabular-nums text-slate-700 hidden sm:table-cell">{{ $pctPendidikan }}%</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
 </section>
-

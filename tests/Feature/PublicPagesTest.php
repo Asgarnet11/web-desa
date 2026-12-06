@@ -29,7 +29,10 @@ class PublicPagesTest extends TestCase
         $response->assertSee('Harmoni Warga');
         $response->assertSee('galeri-coverflow');
         $response->assertSee('documentation-highlight-banner');
+        $response->assertSee('/images/editorial/');
         $response->assertDontSee('bg-[#FFF8E7]');
+        $response->assertDontSee('sapa-konda-root');
+        $response->assertDontSee('340 KK');
     }
 
     public function test_peta_page_renders_successfully(): void

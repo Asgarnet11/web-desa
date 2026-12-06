@@ -1,21 +1,21 @@
 <x-layouts.app :title="$berita->judul . ' - Kabar Konda'">
     <div class="bg-[#F4F8FD]">
     {{-- Rounded-Bottom Dark Editorial Article Hero --}}
-    <section id="berita-article-hero" class="relative bg-[#0F172A] text-white overflow-hidden rounded-b-[28px] lg:rounded-b-[44px]">
+    <section id="berita-article-hero" class="relative bg-[#0F172A] text-white overflow-hidden rounded-b-[28px] lg:rounded-b-[40px]">
         <div class="absolute inset-0">
-            <img src="{{ $berita->foto ?: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80' }}"
+            <img src="{{ $berita->foto && !str_contains($berita->foto, 'images.unsplash.com') ? $berita->foto : '/images/editorial/farmer-harvesting-rice-kampung-rawa-2014-06.jpg' }}"
                  alt="{{ $berita->judul }}"
-                 class="w-full h-full object-cover opacity-20">
-            <div class="absolute inset-0 bg-gradient-to-b from-[#0F172A]/85 via-[#0F172A]/90 to-[#0B1120]"></div>
+                 class="w-full h-full object-cover opacity-25">
+            <div class="absolute inset-0 bg-slate-950/75"></div>
         </div>
 
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24 space-y-5 text-center">
-            <nav class="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300">
+            <nav class="inline-flex flex-wrap items-center justify-center gap-2 text-sm text-slate-200">
                 <a href="{{ route('landing') }}" class="hover:text-white transition-colors">Beranda</a>
                 <span class="text-slate-500">/</span>
                 <a href="{{ route('berita.index') }}" class="hover:text-white transition-colors">Warta Wilayah</a>
                 <span class="text-slate-500">/</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 font-semibold">
+                <span class="px-3 py-1 bg-sky-900 text-sky-200 font-semibold">
                     {{ $berita->kategori ?? 'Warta Konda' }}
                 </span>
             </nav>
@@ -24,14 +24,9 @@
                 {{ $berita->judul }}
             </h1>
 
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300 pt-1">
-                <div class="flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-full bg-[#FFB703] text-[#0F172A] flex items-center justify-center font-bold text-[10px]">
-                        KK
-                    </span>
-                    <span class="font-semibold text-white">{{ $berita->penulis ?? 'Tim Redaksi Kelurahan' }}</span>
-                </div>
-                <span class="text-slate-600">&bull;</span>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-200 pt-1">
+                <span class="font-semibold text-white">{{ $berita->penulis ?? 'Tim Redaksi Kelurahan' }}</span>
+                <span class="text-slate-500">&bull;</span>
                 <time datetime="{{ $berita->published_at?->toDateString() }}">
                     {{ $berita->published_at?->translatedFormat('d F Y') ?? 'Publikasi Resmi' }}
                 </time>
@@ -42,9 +37,8 @@
     {{-- Main Editorial Reading Surface (#F4F8FD) --}}
     <div class="bg-[#F4F8FD] pb-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 -mt-12 relative z-10 space-y-10">
-            {{-- Crisp Framed Cover Photograph --}}
-            <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-200 shadow-lg border-4 border-white">
-                <img src="{{ $berita->foto ?: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80' }}"
+            <div class="overflow-hidden aspect-[16/9] bg-slate-200">
+                <img src="{{ $berita->foto && !str_contains($berita->foto, 'images.unsplash.com') ? $berita->foto : '/images/editorial/farmer-harvesting-rice-kampung-rawa-2014-06.jpg' }}"
                      alt="{{ $berita->judul }}"
                      class="w-full h-full object-cover">
             </div>

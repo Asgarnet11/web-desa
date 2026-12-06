@@ -11,23 +11,10 @@
         <x-landing.profil-sejarah :data="$data" />
     @endif
 
-    @if($pengaturan['visi_misi'] ?? true)
-        <x-landing.visi-misi :data="$data" />
-    @endif
-
-    @if($pengaturan['timeline'] ?? true)
-        <x-landing.timeline :data="$data" />
-    @endif
-
-    @if($pengaturan['fasilitas'] ?? true)
-        <x-landing.fasilitas-grid :data="$data" />
-    @endif
-
     @if($pengaturan['galeri'] ?? true)
         <x-landing.galeri :data="$data" />
+        <x-landing.cta-banner :data="$data" />
     @endif
-
-    <x-landing.cta-banner :data="$data" />
 
     @if($pengaturan['peta_interaktif'] ?? true)
         <x-landing.peta-ringkas :data="$data" />
@@ -39,10 +26,6 @@
 
     @if($pengaturan['layanan'] ?? true)
         <x-landing.layanan :data="$data" />
-    @endif
-
-    @if($pengaturan['struktur_organisasi'] ?? true)
-        <x-landing.struktur-organisasi :data="$data" />
     @endif
 
     @if($pengaturan['umkm'] ?? true)

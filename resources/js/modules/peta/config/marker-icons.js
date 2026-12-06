@@ -79,7 +79,7 @@ export function createCategoryIcon(kategoriSlug = 'default', color = null) {
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.15);
+            box-shadow: none;
             border: 2.5px solid #FFFFFF;
             cursor: pointer;
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);

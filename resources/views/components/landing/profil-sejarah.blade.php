@@ -1,111 +1,87 @@
-@props(['data'])
-
 @php
     $profil = $data['profil'] ?? null;
-    $wilayah = $data['wilayah'] ?? null;
-    $statistik = $data['statistik'] ?? [];
-    $demografi = $statistik['demografi'] ?? [];
-    $officePhoto = $profil?->foto_kantor ?? 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1000&q=80';
+    $officePhoto = $profil?->foto_kantor ?: '/images/editorial/kantor-kelurahan-dulalowo-timur.jpg';
+    if (str_contains($officePhoto, 'images.unsplash.com')) {
+        $officePhoto = '/images/editorial/kantor-kelurahan-dulalowo-timur.jpg';
+    }
 @endphp
 
 <section id="profil" class="py-16 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <!-- Left Column: Framed Image (Visual Reference Fidelity) -->
-            <div class="lg:col-span-6">
-                <div class="relative group">
-                    <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-100 aspect-[4/3]">
-                        <img src="{{ $officePhoto }}" 
-                             alt="Kantor Kelurahan Konda dan Kebersamaan Warga" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    </div>
-
-                    <!-- Small floating badge at bottom left -->
-                    <div class="absolute -bottom-5 left-6 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-slate-200 shadow-md flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></span>
-                        <span class="text-xs font-bold text-[#1B4332]">Pelayanan Aktif &middot; Senin &ndash; Jumat</span>
-                    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        {{-- Editorial Split Row: Side Facts (4 col) + Wide Narrative (8 col) --}}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-4 space-y-6 order-2 lg:order-1">
+                <div class="space-y-1">
+                    <p class="text-sm text-slate-600">Kode Wilayah Kemendagri</p>
+                    <p class="font-display font-bold text-xl text-slate-900">74.05.07.1001</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm text-slate-600">Pembagian Wilayah</p>
+                    <p class="font-display font-bold text-xl text-slate-900">14 RT dan 7 RW</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm text-slate-600">Jam Pelayanan Loket</p>
+                    <p class="font-display font-bold text-xl text-slate-900">Senin – Jumat, 08.00 WITA</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm text-slate-600">Biaya Layanan Administrasi</p>
+                    <p class="font-display font-bold text-xl text-[#1B4332]">Gratis (Rp 0)</p>
                 </div>
             </div>
 
-            <!-- Right Column: Welcome Description & Key Stats -->
-            <div class="lg:col-span-6 space-y-6">
-                <!-- Golden Subtitle Badge -->
-                <span class="text-xs font-bold tracking-[0.2em] text-[#FFB703] uppercase block">
-                    SELAMAT DATANG DI
-                </span>
-
-                <!-- Section Heading -->
-                <h2 class="font-serif font-black text-3xl sm:text-4xl text-[#1B4332] leading-tight tracking-tight">
+            <div class="lg:col-span-8 space-y-6 order-1 lg:order-2">
+                <h2 class="font-display font-bold text-3xl lg:text-4xl text-slate-900 leading-tight">
                     Kelurahan Konda
                 </h2>
 
-                <!-- Descriptive Lead Paragraphs -->
-                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
-                    {{ $profil?->sejarah ?? 'Kelurahan Konda merupakan pusat pemerintahan Kecamatan Konda di Kabupaten Konawe Selatan, Sulawesi Tenggara, yang berdedikasi membangun masyarakat rukun dan mandiri. Kami memadukan keterbukaan data spasial dengan semangat gotong royong warga demi kemajuan wilayah yang berkelanjutan.' }}
-                </p>
+                <div class="space-y-4 text-base sm:text-lg text-slate-800 leading-relaxed max-w-3xl">
+                    <p>
+                        {{ $profil?->sejarah ?? 'Kelurahan Konda merupakan pusat pemerintahan Kecamatan Konda di Kabupaten Konawe Selatan, Sulawesi Tenggara. Terletak strategis pada koridor penghubung Kota Kendari dan Bandara Haluoleo, masyarakat Konda menjaga harmoni sosial antara kearifan lokal Tolaki dan kemajemukan warga dalam pembangunan wilayah.' }}
+                    </p>
+                    <p>
+                        Seluruh layanan surat pengantar, pendataan kependudukan, serta penyaluran aspirasi publik dijalankan secara terbuka tanpa pungutan biaya dengan dukungan aparat kelurahan di tujuh Rukun Warga.
+                    </p>
+                </div>
 
-                <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
-                    Dengan luas wilayah yang strategis dan keberagaman potensi lokal, kami senantiasa mengedepankan pelayanan prima berprinsip CERIA (Cepat, Efisien, Ramah, Ikhlas, dan Akuntabel) untuk seluruh lapisan masyarakat.
-                </p>
-
-                <!-- Key Metrics Row (4 Metrics in a Row with Icons) -->
-                <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-b border-gray-100 py-6">
-                    <!-- Metric 1: Kode Kemendagri -->
-                    <div class="space-y-1">
-                        <div class="text-[#2D6A4F]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        </div>
-                        <div class="font-serif font-black text-lg text-[#1B4332]">74.05.07</div>
-                        <div class="text-[11px] text-gray-500 leading-tight">Kode Wilayah</div>
+                {{-- Integrated Program & Community Mission (#program anchors cleanly & preserves Harmoni Warga) --}}
+                <div id="program" class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#F4F8FD] p-6 sm:p-8">
+                    <div class="space-y-2">
+                        <h3 class="font-display font-bold text-lg text-slate-900">Harmoni Warga &amp; Gotong Royong</h3>
+                        <p class="text-base text-slate-700 leading-relaxed">
+                            Kebersamaan masyarakat menjaga keamanan lingkungan, posyandu terpadu, dan musyawarah pembangunan di setiap RT.
+                        </p>
                     </div>
-
-                    <!-- Metric 2: Pamong Ratio -->
-                    <div class="space-y-1">
-                        <div class="text-[#2D6A4F]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
-                            </svg>
-                        </div>
-                        <div class="font-serif font-black text-lg text-[#1B4332]">14 RT / 7 RW</div>
-                        <div class="text-[11px] text-gray-500 leading-tight">Rasio Pamong Wilayah</div>
-                    </div>
-
-                    <!-- Metric 3: Pengabdian -->
-                    <div class="space-y-1">
-                        <div class="text-[#2D6A4F]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <div class="font-serif font-black text-lg text-[#1B4332]">40+ Tahun</div>
-                        <div class="text-[11px] text-gray-500 leading-tight">Dedikasi Pengabdian</div>
-                    </div>
-
-                    <!-- Metric 4: Komitmen Pelayanan -->
-                    <div class="space-y-1">
-                        <div class="text-[#2D6A4F]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <div class="font-serif font-black text-lg text-[#1B4332]">100%</div>
-                        <div class="text-[11px] text-gray-500 leading-tight">Layanan Bebas Biaya</div>
+                    <div class="space-y-2">
+                        <h3 class="font-display font-bold text-lg text-slate-900">Ekonomi &amp; Pangan Lestari</h3>
+                        <p class="text-base text-slate-700 leading-relaxed">
+                            Penguatan pelaku UMKM kerajinan rotan, pengolah kopi lokal, serta pekarangan pangan rumah tangga di Konawe Selatan.
+                        </p>
                     </div>
                 </div>
 
-                <!-- CTA Button (Deep Forest Green) -->
-                <div class="pt-2">
-                    <a href="#program" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-extrabold text-xs uppercase tracking-wider rounded-md shadow-md transition-all hover:scale-[1.02]">
-                        <span>BACA PROFIL LENGKAP</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                        </svg>
+                <div class="pt-2 flex flex-wrap items-center gap-6 text-base font-semibold">
+                    <a href="{{ route('layanan.index') }}" class="text-[#1B4332] underline underline-offset-8 decoration-2 hover:text-[#0284C7] transition-colors">
+                        Lihat Daftar Layanan Publik
+                    </a>
+                    <a href="{{ route('peta.index') }}" class="text-slate-800 underline underline-offset-8 decoration-2 hover:text-[#0284C7] transition-colors">
+                        Buka Peta Spasial Wilayah
                     </a>
                 </div>
             </div>
         </div>
+
+        {{-- Full-Width Clean Architectural Photograph (Zero Overlaid Badges or Glows) --}}
+        <figure class="space-y-3">
+            <div class="aspect-[16/8] sm:aspect-[21/9] overflow-hidden bg-slate-100">
+                <img src="{{ $officePhoto }}"
+                     alt="Gedung Kantor Pelayanan Kelurahan Konda dan halaman pelayanan masyarakat"
+                     loading="lazy"
+                     decoding="async"
+                     class="w-full h-full object-cover object-center">
+            </div>
+            <figcaption class="text-sm text-slate-700">
+                Ilustrasi gedung kantor pelayanan administrasi tingkat kelurahan. Alamat resmi kantor berada di Jl. Poros Kendari–Konda No. 12, Kecamatan Konda.
+            </figcaption>
+        </figure>
     </div>
 </section>
