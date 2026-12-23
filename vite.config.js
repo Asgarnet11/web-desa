@@ -11,7 +11,8 @@ export default defineConfig({
                 'resources/css/filament/admin/theme.css',
                 'resources/js/app.js',
                 'resources/js/landing.js',
-                'resources/js/peta.js'
+                'resources/js/peta.js',
+                'resources/js/satu-data-3d.js'
             ],
             refresh: true,
         }),

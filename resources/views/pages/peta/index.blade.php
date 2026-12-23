@@ -264,8 +264,8 @@
                 <!-- Map Div Element -->
                 <div id="map" 
                      class="w-full h-full z-10" 
-                     data-lat="{{ $wilayah?->lat ?? -4.124444 }}" 
-                     data-lng="{{ $wilayah?->lng ?? 122.440278 }}">
+                     data-lat="{{ $wilayah?->lat ?? -4.096720 }}" 
+                     data-lng="{{ $wilayah?->lng ?? 122.455370 }}">
                 </div>
 
                 <!-- FLOATING CONTROL BAR (Top Right Overlay) -->
@@ -347,8 +347,8 @@
                     </div>
                 </div>
 
-                <!-- FLOATING LEGEND CARD (Bottom Left Overlay) -->
-                <div class="absolute bottom-6 left-4 z-20 max-w-xs">
+                <!-- FLOATING LEGEND CARD (Bottom Left Overlay, clear of scale bar) -->
+                <div class="hidden sm:block absolute bottom-12 left-4 z-20 max-w-xs">
                     <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 shadow-xl border border-gray-200/90 text-xs space-y-2">
                         <div class="flex items-center justify-between pb-1.5 border-b border-gray-100">
                             <span class="font-bold text-[#1B4332] text-[11px] uppercase tracking-wider">Legenda Peta</span>
@@ -388,7 +388,7 @@
                                 <span>UMKM Warga</span>
                             </div>
                             <div class="flex items-center gap-1.5">
-                                <span class="w-3.5 h-1 border-t-2 border-dashed border-[#1B4332]"></span>
+                                <span class="w-4 h-1 border-t-2 border-dashed border-[#047857]"></span>
                                 <span>Batas Kelurahan</span>
                             </div>
                         </div>

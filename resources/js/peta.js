@@ -8,12 +8,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const mapElement = document.getElementById('map');
     if (!mapElement) return;
 
-    const initialLat = parseFloat(mapElement.dataset.lat) || -4.124444;
-    const initialLng = parseFloat(mapElement.dataset.lng) || 122.440278;
+    const initialLat = parseFloat(mapElement.dataset.lat) || -4.096720;
+    const initialLng = parseFloat(mapElement.dataset.lng) || 122.455370;
 
     const map = initMap('map', {
         center: [initialLat, initialLng],
-        zoom: 15,
+        zoom: 14,
         scrollWheelZoom: true
     });
 
@@ -34,7 +34,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             boundaryLayer = createBoundaryLayer(boundaryGeoJson);
             if (boundaryLayer) {
                 boundaryLayer.addTo(map);
-                map.fitBounds(boundaryLayer.getBounds(), { padding: [30, 30] });
             }
         }
 
@@ -65,6 +64,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             });
         }
+
+        if (allMarkers.length > 0) {
+            map.fitBounds(L.featureGroup(allMarkers).getBounds(), {
+                paddingTopLeft: [60, 135],
+                paddingBottomRight: [60, 90],
+                maxZoom: 15
+            });
+        } else if (boundaryLayer) {
+            map.fitBounds(boundaryLayer.getBounds(), { padding: [30, 30] });
+        }
     } catch (err) {
         console.error('Error loading map data:', err);
     }
@@ -75,6 +84,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         btn.addEventListener('click', () => {
             const basemapKey = btn.dataset.basemap;
             switchBasemap(map, basemapKey);
+            if (boundaryLayer && typeof boundaryLayer.setBasemapTheme === 'function') {
+                boundaryLayer.setBasemapTheme(basemapKey);
+            }
 
             basemapButtons.forEach(b => {
                 b.classList.remove('bg-[#0284C7]', 'text-white', 'shadow-xs');

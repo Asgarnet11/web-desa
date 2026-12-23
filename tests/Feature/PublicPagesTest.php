@@ -146,11 +146,21 @@ class PublicPagesTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Satu Data');
         $response->assertSee('Open Data Hub');
+        $response->assertSee('demografi-chart-3d', false);
+        $response->assertSee('fasilitas-chart-3d', false);
+        $response->assertSee('satu-data-3d-payload', false);
+        $response->assertSee('Kelompok Usia');
+        $response->assertSee('Pendidikan');
+        $response->assertSee('Pekerjaan');
+        $response->assertSee('Jenis Kelamin');
+        $response->assertSee('Reset Sudut');
+        $response->assertSee('Lihat Tabel');
 
         // Verify cached hit remains valid with serializable_classes => false
         $cachedResponse = $this->get(route('satu-data.index'));
         $cachedResponse->assertStatus(200);
         $cachedResponse->assertSee('Pemerintahan');
+        $cachedResponse->assertSee('UMKM Warga');
     }
 
     public function test_satu_data_export_csv_downloads_successfully(): void

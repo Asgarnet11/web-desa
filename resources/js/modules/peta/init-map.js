@@ -9,11 +9,32 @@ export const baseTileConfigs = {
         }
     },
     satellite: {
-        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        options: {
-            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
-            maxZoom: 19
-        }
+        layers: [
+            {
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                options: {
+                    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+                    maxZoom: 19,
+                    zIndex: 1
+                }
+            },
+            {
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
+                options: {
+                    maxZoom: 19,
+                    opacity: 0.85,
+                    zIndex: 2
+                }
+            },
+            {
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+                options: {
+                    maxZoom: 19,
+                    opacity: 0.95,
+                    zIndex: 3
+                }
+            }
+        ]
     },
     topo: {
         url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
@@ -24,9 +45,17 @@ export const baseTileConfigs = {
     }
 };
 
+function buildBaseLayer(config) {
+    if (Array.isArray(config.layers)) {
+        return L.layerGroup(config.layers.map((layerCfg) => L.tileLayer(layerCfg.url, layerCfg.options)));
+    }
+
+    return L.tileLayer(config.url, config.options);
+}
+
 export function initMap(containerId = 'map', options = {}) {
-    const defaultCenter = options.center || [-4.124444, 122.440278];
-    const defaultZoom = options.zoom || 15;
+    const defaultCenter = options.center || [-4.096720, 122.455370];
+    const defaultZoom = options.zoom || 14;
 
     const map = L.map(containerId, {
         zoomControl: false,
@@ -36,7 +65,7 @@ export function initMap(containerId = 'map', options = {}) {
     }).setView(defaultCenter, defaultZoom);
 
     // Initial base tile layer (streets by default)
-    const initialTile = L.tileLayer(baseTileConfigs.streets.url, baseTileConfigs.streets.options).addTo(map);
+    const initialTile = buildBaseLayer(baseTileConfigs.streets).addTo(map);
     map._currentBaseTile = initialTile;
     map._currentBaseKey = 'streets';
 
@@ -63,9 +92,15 @@ export function switchBasemap(map, key = 'streets') {
         map.removeLayer(map._currentBaseTile);
     }
 
-    const newTile = L.tileLayer(baseTileConfigs[key].url, baseTileConfigs[key].options).addTo(map);
-    if (newTile.bringToBack) {
+    const newTile = buildBaseLayer(baseTileConfigs[key]).addTo(map);
+    if (typeof newTile.bringToBack === 'function') {
         newTile.bringToBack();
+    } else if (typeof newTile.eachLayer === 'function') {
+        newTile.eachLayer((layer) => {
+            if (typeof layer.bringToBack === 'function') {
+                layer.bringToBack();
+            }
+        });
     }
     map._currentBaseTile = newTile;
     map._currentBaseKey = key;

@@ -109,8 +109,8 @@
     @push('scripts')
     <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const defaultLat = -4.124444;
-        const defaultLng = 122.440278;
+        const defaultLat = -4.096720;
+        const defaultLng = 122.455370;
         
         function loadLeafletAndInit() {
             if (typeof L === 'undefined') {

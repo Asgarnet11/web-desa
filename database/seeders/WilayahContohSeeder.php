@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Enums\TipeWilayah;
 use App\Models\Wilayah;
+use App\Services\StatistikService;
 use Illuminate\Database\Seeder;
 
 class WilayahContohSeeder extends Seeder
@@ -47,79 +48,39 @@ class WilayahContohSeeder extends Seeder
             ]
         );
 
-        // 4. Kelurahan Konda (4°07′28″S 122°26′25″E)
-        $geojsonBatas = [
-            'type' => 'Feature',
-            'properties' => [
-                'nama' => 'Kelurahan Konda',
-                'kode' => '74.05.07.1001',
-            ],
-            'geometry' => [
-                'type' => 'Polygon',
-                'coordinates' => [[
-                    [122.4300, -4.1150],
-                    [122.4510, -4.1150],
-                    [122.4510, -4.1340],
-                    [122.4300, -4.1340],
-                    [122.4300, -4.1150],
-                ]],
-            ],
-        ];
+        // 4. Kelurahan Konda (batas poligon resmi Kecamatan_Konda-KEL_DESA.geojson)
+        $boundaryData = json_decode(
+            (string) file_get_contents(database_path('seeders/data/kelurahan_konda_boundaries.json')),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
 
-        $kelurahan = Wilayah::firstOrCreate(
+        $kelurahan = Wilayah::updateOrCreate(
             ['kode' => '74.05.07.1001'],
             [
                 'parent_id' => $kecamatan->id,
                 'tipe' => TipeWilayah::Kelurahan,
                 'nama' => 'Konda',
-                'luas' => 4.65,
-                'lat' => -4.124444,
-                'lng' => 122.440278,
-                'batas' => $geojsonBatas,
+                'luas' => $boundaryData['luas'],
+                'lat' => -4.096720,
+                'lng' => 122.455370,
+                'batas' => $boundaryData['batas'],
             ]
         );
 
-        // 5. 7 RW dengan polygon batas tematik agar peta choropleth terhubung riil
-        $rwDefinitions = [
-            ['num' => '01', 'lat' => -4.1190, 'lng' => 122.4355, 'box' => [122.4315, -4.1165, 122.4395, -4.1215]],
-            ['num' => '02', 'lat' => -4.1190, 'lng' => 122.4435, 'box' => [122.4395, -4.1165, 122.4475, -4.1215]],
-            ['num' => '03', 'lat' => -4.1242, 'lng' => 122.4355, 'box' => [122.4315, -4.1215, 122.4395, -4.1270]],
-            ['num' => '04', 'lat' => -4.1242, 'lng' => 122.4435, 'box' => [122.4395, -4.1215, 122.4475, -4.1270]],
-            ['num' => '05', 'lat' => -4.1295, 'lng' => 122.4355, 'box' => [122.4315, -4.1270, 122.4395, -4.1325]],
-            ['num' => '06', 'lat' => -4.1295, 'lng' => 122.4435, 'box' => [122.4395, -4.1270, 122.4475, -4.1325]],
-            ['num' => '07', 'lat' => -4.1242, 'lng' => 122.4488, 'box' => [122.4475, -4.1170, 122.4502, -4.1320]],
-        ];
-
-        foreach ($rwDefinitions as $def) {
-            [$minLng, $maxLat, $maxLng, $minLat] = $def['box'];
-            $rwPolygon = [
-                'type' => 'Feature',
-                'properties' => [
-                    'nama' => "RW {$def['num']}",
-                    'kode' => "74.05.07.1001.RW{$def['num']}",
-                ],
-                'geometry' => [
-                    'type' => 'Polygon',
-                    'coordinates' => [[
-                        [$minLng, $maxLat],
-                        [$maxLng, $maxLat],
-                        [$maxLng, $minLat],
-                        [$minLng, $minLat],
-                        [$minLng, $maxLat],
-                    ]],
-                ],
-            ];
-
+        // 5. 7 RW dengan partisi poligon riil di dalam batas Kelurahan Konda
+        foreach ($boundaryData['rws'] as $def) {
             $rw = Wilayah::updateOrCreate(
                 ['kode' => "74.05.07.1001.RW{$def['num']}"],
                 [
                     'parent_id' => $kelurahan->id,
                     'tipe' => TipeWilayah::RW,
                     'nama' => "RW {$def['num']}",
-                    'luas' => 0.66,
+                    'luas' => $def['luas'],
                     'lat' => $def['lat'],
                     'lng' => $def['lng'],
-                    'batas' => $rwPolygon,
+                    'batas' => $def['batas'],
                 ]
             );
 
@@ -137,5 +98,7 @@ class WilayahContohSeeder extends Seeder
                 );
             }
         }
+
+        app(StatistikService::class)->clearCache($kelurahan->id);
     }
 }
